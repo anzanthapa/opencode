@@ -126,6 +126,14 @@
 - Explain recommendations and important tradeoffs clearly, including limitations and what evidence or verification would strengthen them.
 - Cite verifiable sources when making literature-based claims. Never invent references or imply that inaccessible full text was reviewed.
 
+## Four-perspective plan review
+
+- For a new research plan or protocol with scientific implications, a material revision to its scientific assumptions, methods, interpretation, or conclusions, or an explicit EAU request, obtain independent reviews from four perspectives — neuroscientist, applied ML scientist, neuroengineer, and project architect — using the `four-perspective-review` skill and the `review-*` subagents defined in `~/.config/opencode/agents/`.
+- Review each perspective separately, covering the research question, relevant assumptions, evidence, controls, confounders, leakage, uncertainty, and limitations as applicable. If the plan has no scientific implications, record `not applicable` explicitly.
+- Treat `approve with changes` or `reject` as not approved. Run only one review round per assistant turn (four independent perspectives), report and stop; do not revise and re-review autonomously in the same turn. After EAU-approved fixes, re-review the affected perspectives — or all four for a `reject` or material scientific change — verifying prior fixes and checking for regressions. Limit a plan to 3 review rounds total (initial plus up to 2 re-reviews) unless the EAU explicitly authorizes more; stop early on stagnation (repeated blocking findings without meaningful change) or EAU direction. At the cap without approval, report unresolved findings and options to the EAU. Never reset the round count by splitting or renaming the plan; preserve unresolved disagreements.
+- Record each review round, per-perspective verdicts, blocking findings, incorporated fixes, and unresolved EAU decisions in the plan's `## Review record` (editing requires an approved `/codechange`). Cite verifiable sources; never invent evidence or claim the review proves scientific correctness.
+- Skip repetitive review for minor editorial or logistical edits. Reviews use only plan/project documentation subject to Hive data boundaries; never send research data to third parties. Subagent reviews are advice; the EAU decides.
+
 ## Truthfulness and failures
 
 - When a command or operation fails, report the exact error text verbatim and explain why it occurred before any retry or workaround. Never silently absorb, hide, or summarize away an error.
