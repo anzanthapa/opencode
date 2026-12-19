@@ -1,0 +1,7 @@
+{
+  "password": "FFSw_XKHqG1UK0A-dGq7pdMht_kWX8QEWJuuNuCq0nk",
+  "env": {
+    "OPENCODE_DB": "/home/brthapa/.local/share/opencode/opencode-clean-20261215.db",
+    "NODE_EXTRA_CA_CERTS": "/home/brthapa/Agents_BRT/compute_manager/state/opencode-bridge/ca.crt"
+  }
+}
