@@ -63,7 +63,8 @@
   },
 
   "instructions": [
-    "/home/brthapa/.config/opencode/AGENTS.md"
+    "/home/brthapa/.config/opencode/AGENTS.md",
+    "/home/brthapa/.config/opencode/instructions/hive.md"
   ],
 
   "permissions": [

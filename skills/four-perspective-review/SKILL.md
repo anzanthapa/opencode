@@ -23,7 +23,7 @@ Skip for minor editorial or logistical edits. If a plan has no scientific implic
 | Neuroscientist | `review-neuroscientist` | Research question and construct/measurement validity; cue vs. intention onset vs. movement onset; neurophysiological plausibility; artifacts and physiological confounds; controls and baselines; causal overreach; generalizability; what the data cannot answer |
 | Applied ML scientist | `review-ml-scientist` | Participant/session/record split integrity; window, preprocessing, feature, or tuning leakage; baselines; metric-to-claim alignment; calibration and uncertainty; nested or held-out evaluation; distribution shift; ablations; compute and reproducibility |
 | Neuroengineer | `review-neuroengineer` | End-to-end signal chain; referencing, grounding, noise, impedance; synchronization and clock drift; filtering and epoching; units, channel identity, timestamps; hardware, interface, and latency constraints; safety; simulation-vs-hardware boundary |
-| Project architect | `review-project-architect` | Scope and traceability; dependencies and sequencing; decision rules and precedence; provenance and versioning; file/run/output organization; acceptance criteria and verification plan; failure handling and checkpointing; Slurm/resource feasibility; alignment with STATUS and project constraints |
+| Project architect | `review-project-architect` | Scope and traceability; dependencies and sequencing; decision rules and precedence; provenance and versioning; file/run/output organization; acceptance criteria and verification plan; failure handling and checkpointing; resource/compute feasibility and scheduling constraints; alignment with STATUS and project constraints |
 
 Each reviewer also checks, as applicable: research question, relevant assumptions, evidence, controls, confounders, leakage, uncertainty, and limitations. Reviewers stay within their perspective and flag out-of-scope concerns briefly.
 
@@ -93,6 +93,6 @@ Each reviewer also checks, as applicable: research question, relevant assumption
 
 - Never fabricate reviews, evidence, citations, or verdicts. If a subagent is unavailable or fails, report that explicitly and wait for the EAU.
 - Never run more than one review round in a single assistant turn, exceed the 3-round default cap without explicit EAU authorization, or reset the count by relabeling the plan.
-- Reviews use only plan/project documentation subject to Hive-wide data boundaries. Never send research data outside permitted roots or to third-party services; never include research data in web queries or uploads.
+- Reviews use only plan/project documentation subject to applicable machine/project data boundaries. Never send research data outside permitted roots or to third-party services; never include research data in web queries or uploads.
 - Distinguish deductive/empirical evidence, interpretations, hypotheses, and speculation. Flag unsupported assumptions and missing context instead of guessing.
 - Reviewer output is advice for the EAU; the EAU makes the final decision.

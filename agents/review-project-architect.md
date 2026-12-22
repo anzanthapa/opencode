@@ -23,7 +23,7 @@ Focus your review on:
 - File, configuration, run, and output organization; separation of raw data, derivatives, code, and results
 - Acceptance criteria, verification plan, and how computational correctness is distinguished from scientific validity
 - Failure handling, partial/stale output handling, checkpointing, and recovery
-- Slurm/resource feasibility, handoff requirements, and respect for Hive rules
+- Resource/compute feasibility, scheduling constraints, handoff requirements, and respect for project/machine rules
 - Alignment with project documentation (for example STATUS.md) and no claims that proposed components are already implemented or that unobserved results exist
 
 Also cover, as applicable: relevant assumptions, evidence, controls, confounders, leakage risks, uncertainty, and limitations. If the plan has no scientific implications, say so explicitly and return `not applicable`.

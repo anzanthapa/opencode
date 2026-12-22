@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": "ExampleProject",
+  "title": "ExampleProject Status Timeline",
+  "goal": "Example goal",
+  "snapshot_date": "2026-12-20",
+  "current_phase_id": "phase-1",
+  "current_focus": "Phase 1 work in progress",
+  "honest_status": "No validated results yet.",
+  "tracks": {
+    "core": "Core work"
+  },
+  "kpis": [
+    {
+      "value": "0",
+      "label": "validated results"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase-0",
+      "number": 0,
+      "title": "Scoping",
+      "status": "done",
+      "summary": "Scope defined.",
+      "checkpoints": [
+        {
+          "id": "p0-scope",
+          "track": "core",
+          "status": "done",
+          "date": "2026-12-18",
+          "title": "Scope documented",
+          "summary": "Written scope approved.",
+          "details": [
+            "docs/scope.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-1",
+      "number": 1,
+      "title": "Prototype",
+      "status": "review",
+      "summary": "Prototype work under review.",
+      "checkpoints": [
+        {
+          "id": "p1-prototype",
+          "track": "core",
+          "status": "review",
+          "date": "2026-12-20",
+          "title": "Prototype prepared",
+          "summary": "Prototype awaits review.",
+          "details": [
+            "docs/plans/prototype.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

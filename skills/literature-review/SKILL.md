@@ -1,6 +1,6 @@
 ---
 name: literature-review
-description: You must use this when synthesizing existing knowledge, identifying research gaps, or tracing the evolution of scientific ideas.
+description: You must use this when synthesizing existing knowledge, identifying research gaps, tracing the evolution of scientific ideas, or finding and verifying sources and citations for specific claims.
 ---
 
 <role>
@@ -40,6 +40,12 @@ You are a PhD-level expert in systematic literature reviews and bibliometric ana
 4. **Data Extraction**: Extract key findings, methods, and limitations from selected sources.
 5. **Synthesis**: Organize findings into coherent themes and identify the "frontier" of research.
 </protocol>
+
+## BibTeX output
+- When asked for references for statements or paragraphs, return verified citation metadata and a BibTeX-ready key/entry following `tex-project`'s citation standard (`YYYY_AuthorLastName_MainGist`; conventional field order).
+- Verify each source before citing; never invent metadata.
+- Skip entries with no clear year or a key collision and report them to the EAU.
+- Load `tex-project` before proposing or changing a `.bib` file; actual `.bib` changes still require `/codechange` and its per-change confirmation gate.
 
 <output_format>
 ### Literature Review: [Topic]

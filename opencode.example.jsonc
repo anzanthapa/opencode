@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Machine-local template. Copy/recreate ~/.config/opencode/opencode.jsonc
+  // from this file on each workstation. Never commit real secrets.
+  "instructions": [
+    "~/.config/opencode/AGENTS.md",
+    "~/.config/opencode/instructions/hive.md"
+  ],
+
+  // Example provider configuration. Replace provider/model IDs as needed.
+  "providers": {
+    "example-provider": {
+      "name": "Example provider",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://example.invalid/v1",
+        // Prefer env/file substitution for secrets:
+        //   "apiKey": "{env:OPENCODE_EXAMPLE_API_KEY}"
+        //   "apiKey": "{file:~/.secrets/opencode-example-api-key}"
+        "apiKey": "{env:OPENCODE_EXAMPLE_API_KEY}"
+      }
+    }
+  }
+}

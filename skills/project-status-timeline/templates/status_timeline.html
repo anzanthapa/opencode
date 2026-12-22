@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__PAGE_TITLE__</title>
+<style>
+  :root {
+    --bg: #07111f; --panel: #0f1d32; --panel2: #13253f; --text: #edf4ff;
+    --muted: #a9bbd3; --faint: #7f94b2; --line: rgba(164,188,222,0.18);
+    --accent: #22d3ee; --done: #34d399; --review: #fbbf24; --blocked: #fb7185;
+    --next: #60a5fa; --pending: #94a3b8; --deferred: #c4b5fd; --future: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); line-height: 1.55;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1100px 500px at 8% -8%, rgba(34,211,238,0.14), transparent 60%),
+      radial-gradient(900px 520px at 96% 2%, rgba(167,139,250,0.12), transparent 58%),
+      linear-gradient(180deg, #07111f 0%, #081424 44%, #07111f 100%);
+    min-height: 100vh;
+  }
+  a { color: #7dd3fc; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em;
+    color: #b7d8f5; background: rgba(125,211,252,0.08); border-radius: 6px; padding: 0.08em 0.32em;
+    overflow-wrap: anywhere; }
+  .page { width: min(1220px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 60px; }
+  .hero, .panel { background: rgba(15,29,50,0.86); border: 1px solid var(--line);
+    border-radius: 18px; padding: 24px; margin-bottom: 20px; box-shadow: 0 18px 45px rgba(0,0,0,0.25); }
+  h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  h2 { margin: 0 0 8px; font-size: 1.35rem; }
+  h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 0.92rem; }
+  .pill { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--panel2); }
+  .focus { margin-top: 16px; padding: 14px 16px; border-left: 4px solid var(--accent);
+    border-radius: 10px; background: rgba(34,211,238,0.08); }
+  .honest { margin-top: 12px; color: var(--muted); }
+  .kpi-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .kpi { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .kpi-value { font-size: 1.5rem; font-weight: 700; color: #e0f2fe; }
+  .kpi-label { color: var(--muted); font-size: 0.88rem; }
+  .phase-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .phase-tile { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--panel2); text-decoration: none; color: var(--text); }
+  .phase-tile:hover { border-color: var(--accent); }
+  .phase-tile .no { color: var(--faint); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .phase-tile .meta { color: var(--muted); font-size: 0.84rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .filter-btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+    border-radius: 999px; padding: 7px 13px; cursor: pointer; font: inherit; font-size: 0.88rem; }
+  .filter-btn:hover { border-color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #07111f; border-color: var(--accent); font-weight: 700; }
+  .count { color: var(--muted); font-size: 0.88rem; margin-left: auto; }
+  .phase-section { margin-top: 22px; }
+  .phase-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+  .badge { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 0.74rem;
+    font-weight: 700; letter-spacing: 0.04em; border: 1px solid transparent; }
+  .s-done { color: #052e1e; background: var(--done); }
+  .s-review { color: #3b2500; background: var(--review); }
+  .s-blocked { color: #3b0a13; background: var(--blocked); }
+  .s-next { color: #061936; background: var(--next); }
+  .s-pending { color: #0f1d32; background: var(--pending); }
+  .s-deferred { color: #221138; background: var(--deferred); }
+  .s-future { color: #170a34; background: var(--future); }
+  .checkpoint { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; margin: 10px 0; }
+  .checkpoint-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 5px; }
+  .checkpoint-date, .checkpoint-track { color: var(--faint); font-size: 0.82rem; }
+  .checkpoint p { margin: 6px 0; color: var(--muted); }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: #7dd3fc; font-size: 0.9rem; }
+  details ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  .empty { color: var(--muted); padding: 12px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero" id="hero"></header>
+  <section class="panel" aria-label="Progress overview">
+    <h2>Phase overview</h2>
+    <div id="phase-tiles" class="phase-tiles"></div>
+  </section>
+  <section class="panel" aria-label="Checkpoints">
+    <div class="controls">
+      <div id="track-filters" class="controls"></div>
+      <div id="status-filters" class="controls"></div>
+      <button type="button" class="filter-btn" id="refresh-btn">Refresh</button>
+      <span class="count" id="visible-count"></span>
+    </div>
+    <div id="phases"></div>
+  </section>
+</div>
+<script>
+const timeline = __TIMELINE_JSON__;
+const STATUS_LABELS = {done: "DONE", review: "IN REVIEW", blocked: "BLOCKED", next: "NEXT", pending: "PENDING", deferred: "DEFERRED", future: "FUTURE"};
+const STATUS_ORDER = ["done", "review", "blocked", "next", "pending", "deferred", "future"];
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+function badge(status) {
+  return el("span", "badge s-" + status, STATUS_LABELS[status] || status);
+}
+function trackMap() {
+  const map = {};
+  if (timeline.tracks && typeof timeline.tracks === "object") {
+    for (const [k, v] of Object.entries(timeline.tracks)) map[k] = String(v);
+  }
+  for (const phase of timeline.phases || []) {
+    for (const cp of phase.checkpoints || []) {
+      const t = cp.track || "general";
+      if (!(t in map)) map[t] = t;
+    }
+  }
+  if (!Object.keys(map).length) map.general = "General";
+  return map;
+}
+const TRACKS = trackMap();
+function cpTrack(cp) { return cp.track || "general"; }
+
+const state = { track: "all", status: "all" };
+
+function renderHero() {
+  const hero = document.getElementById("hero");
+  hero.replaceChildren();
+  hero.appendChild(el("h1", "", timeline.title));
+  const meta = el("div", "meta-row");
+  meta.appendChild(el("span", "pill", "Snapshot: " + timeline.snapshot_date));
+  if (timeline.project) meta.appendChild(el("span", "pill", "Project: " + timeline.project));
+  if (timeline.goal) meta.appendChild(el("span", "pill", "Goal: " + timeline.goal));
+  hero.appendChild(meta);
+  const current = (timeline.phases || []).find(p => p.id === timeline.current_phase_id) || {};
+  const focus = el("div", "focus");
+  focus.appendChild(el("strong", "", "Current focus"));
+  const line = el("div", "");
+  line.appendChild(el("span", "", "Phase " + (current.number ?? "?") + " — " + (current.title || timeline.current_phase_id) + " "));
+  if (current.status) line.appendChild(badge(current.status));
+  focus.appendChild(line);
+  focus.appendChild(el("div", "", timeline.current_focus));
+  hero.appendChild(focus);
+  hero.appendChild(el("div", "honest", "Honest status: " + timeline.honest_status));
+  const kpiPanel = el("div", "kpi-grid");
+  kpiPanel.style.marginTop = "16px";
+  for (const kpi of timeline.kpis || []) {
+    const card = el("div", "kpi");
+    card.appendChild(el("div", "kpi-value", kpi.value));
+    card.appendChild(el("div", "kpi-label", kpi.label));
+    kpiPanel.appendChild(card);
+  }
+  hero.appendChild(kpiPanel);
+}
+
+function renderPhaseTiles() {
+  const wrap = document.getElementById("phase-tiles");
+  wrap.replaceChildren();
+  for (const phase of timeline.phases || []) {
+    const tile = el("a", "phase-tile");
+    tile.href = "#" + phase.id;
+    tile.appendChild(el("span", "no", "Phase " + phase.number));
+    tile.appendChild(el("span", "", phase.title));
+    const meta = el("span", "meta");
+    meta.appendChild(badge(phase.status));
+    meta.appendChild(document.createTextNode(" " + (phase.checkpoints || []).length + " checkpoints"));
+    tile.appendChild(meta);
+    wrap.appendChild(tile);
+  }
+}
+
+function renderFilters() {
+  const tf = document.getElementById("track-filters");
+  tf.replaceChildren();
+  const tracks = ["all", ...Object.keys(TRACKS)];
+  for (const t of tracks) {
+    const btn = el("button", "filter-btn" + (state.track === t ? " active" : ""), t === "all" ? "All tracks" : TRACKS[t]);
+    btn.type = "button";
+    btn.addEventListener("click", () => { state.track = t; renderFilters(); applyFilters(); });
+    tf.appendChild(btn);
+  }
+  const sf = document.getElementById("status-filters");
+  sf.replaceChildren();
+  const statuses = ["all", ...STATUS_ORDER];
+  for (const s of statuses) {
+    const btn = el("button", "filter-btn" + (state.status === s ? " active" : ""), s === "all" ? "All statuses" : STATUS_LABELS[s]);
+    btn.type = "button";
+    btn.addEventListener("click", () => { state.status = s; renderFilters(); applyFilters(); });
+    sf.appendChild(btn);
+  }
+}
+
+function renderPhases() {
+  const wrap = document.getElementById("phases");
+  wrap.replaceChildren();
+  for (const phase of timeline.phases || []) {
+    const section = el("section", "phase-section");
+    section.id = phase.id;
+    const head = el("div", "phase-head");
+    head.appendChild(el("h2", "", "Phase " + phase.number + " — " + phase.title));
+    head.appendChild(badge(phase.status));
+    if (phase.id === timeline.current_phase_id) head.appendChild(el("span", "checkpoint-track", "CURRENT"));
+    section.appendChild(head);
+    section.appendChild(el("p", "checkpoint-track", phase.summary));
+    for (const cp of phase.checkpoints || []) {
+      const card = el("article", "checkpoint");
+      card.dataset.track = cpTrack(cp);
+      card.dataset.status = cp.status;
+      const ch = el("div", "checkpoint-head");
+      ch.appendChild(badge(cp.status));
+      ch.appendChild(el("h3", "", cp.title));
+      card.appendChild(ch);
+      const info = el("div", "checkpoint-head");
+      info.appendChild(el("span", "checkpoint-date", cp.date));
+      info.appendChild(el("span", "checkpoint-track", TRACKS[cpTrack(cp)] || cpTrack(cp)));
+      card.appendChild(info);
+      card.appendChild(el("p", "", cp.summary));
+      if (Array.isArray(cp.details) && cp.details.length) {
+        const details = el("details");
+        details.appendChild(el("summary", "", "Evidence & artifacts"));
+        const ul = el("ul");
+        for (const item of cp.details) ul.appendChild(el("li", "", item));
+        details.appendChild(ul);
+        card.appendChild(details);
+      }
+      section.appendChild(card);
+    }
+    wrap.appendChild(section);
+  }
+  applyFilters();
+}
+
+function applyFilters() {
+  let shown = 0, total = 0;
+  for (const section of document.querySelectorAll(".phase-section")) {
+    let phaseShown = 0;
+    for (const card of section.querySelectorAll(".checkpoint")) {
+      total += 1;
+      const matchTrack = state.track === "all" || card.dataset.track === state.track;
+      const matchStatus = state.status === "all" || card.dataset.status === state.status;
+      const visible = matchTrack && matchStatus;
+      card.classList.toggle("hidden", !visible);
+      if (visible) { shown += 1; phaseShown += 1; }
+    }
+    section.classList.toggle("hidden", phaseShown === 0);
+  }
+  document.getElementById("visible-count").textContent = "Showing " + shown + " of " + total + " checkpoints";
+}
+
+renderHero();
+renderPhaseTiles();
+renderFilters();
+renderPhases();
+document.getElementById("refresh-btn").addEventListener("click", () => location.reload());
+</script>
+</body>
+</html>
