@@ -7,7 +7,7 @@ description: Use when assembling, outlining, or revising a complete scientific m
 
 ## Scope
 
-Use for whole-manuscript construction and submission workflows. For sentence-level prose only, use `academic-writing`; for `.tex` project mechanics, use `tex-project`.
+Use for whole-manuscript construction and submission workflows. For sentence-level prose only, use `academic-writing`; for `.tex` project mechanics, use `tex-project`. For claim-architecture, scientific-narrative, overclaiming, or Results-restructuring audits, load `manuscript-optimizer` before coherence/flow review.
 
 ## Workflow
 

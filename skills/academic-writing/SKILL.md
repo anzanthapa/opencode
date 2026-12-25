@@ -252,7 +252,7 @@ If any check fails, revise before presenting the output.
 </protocol>
 
 <complementary>
-For general prose mechanics (active voice, positive form, concision, sentence rhythm, subject-verb proximity), the clarity-and-grace plugin provides comprehensive rules from Strunk's Elements of Style and Williams' Style: Lessons in Clarity and Grace. This skill focuses on academic-specific patterns that general prose guides do not cover. The two complement each other without overlap.
+For general prose mechanics (active voice, positive form, concision, sentence rhythm, subject-verb proximity, and information flow), load the `clarity-and-grace` skill with the `skill` tool. This skill focuses on academic-specific patterns that general prose guides do not cover; the two complement each other without overlap.
 </complementary>
 
 <per_change_confirmation>
