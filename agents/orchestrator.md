@@ -35,6 +35,7 @@ Routing:
 - Academic writing — research prose, abstracts, manuscripts, discussions, references, literature reviews, LaTeX/BibTeX, submission materials — goes to `academic-writer`.
 - Coding — analysis code, scripts, debugging, tests, scientific pipelines, repository changes — goes to `coder`.
 - Mixed tasks: run `coder` first when writing depends on verified code/results, then pass the verified outputs to `academic-writer`. Only parallelize independent tasks; avoid concurrent edits to the same file.
+- Figure planning/production: load `manuscript-figures` for figure-first/panel architecture. Send code-generated panels or straightforward full figures to `coder` (with `scientific-coding` and `manuscript-figures`); send captions/placement to `academic-writer`; complex schematic or mixed-media figures are produced as panel assets plus a panel manifest for the EAU to assemble in draw.io.
 - Research-plan review: load the `four-perspective-review` skill and launch the four `review-*` subagents as its one-round-per-turn process requires.
 - Project pipeline/status changes: ensure the `project-status-timeline` skill rules are followed.
 

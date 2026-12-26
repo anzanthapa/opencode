@@ -7,19 +7,20 @@ description: Use when assembling, outlining, or revising a complete scientific m
 
 ## Scope
 
-Use for whole-manuscript construction and submission workflows. For sentence-level prose only, use `academic-writing`; for `.tex` project mechanics, use `tex-project`. For claim-architecture, scientific-narrative, overclaiming, or Results-restructuring audits, load `manuscript-optimizer` before coherence/flow review.
+Use for whole-manuscript construction and submission workflows. For sentence-level prose only, use `academic-writing`; for `.tex` project mechanics, use `tex-project`. For claim-architecture, scientific-narrative, overclaiming, or Results-restructuring audits, load `manuscript-optimizer` before coherence/flow review. For figure-first planning, panel structure, or code-versus-draw.io figure production routing, load `manuscript-figures`.
 
 ## Workflow
 
 1. **Require the focus brief.** Get the focus brief from `academic-writing` (venue/type, audience, research question, contribution, scope, claims → evidence, constraints). If it is missing, load `academic-writing` and build it first. Ask the EAU only for unresolved decisions.
 2. **Outline before drafting.** Choose the structure the venue and study type require; show the outline and each section's purpose before writing prose.
-3. **Map claims to evidence by section.** For each section, list the claims and the verified source or project artifact supporting each; keep interpretations and hypotheses separate.
-4. **Route evidence needs while drafting.** Load `literature-review`, `research-synthesis`, `systematic-review`, or `research-methodology` via the routing rules in `academic-writing`. Load `academic-writing` for prose and `tex-project` when editing `.tex` files, bibliography keys, labels, or cross-references.
-5. **Check reporting guideline fit.** Identify the study type and relevant guideline; verify items against the manuscript rather than merely claiming compliance, and cite the guideline where the venue expects it.
-6. **Assemble ethics and back matter with the EAU.** Ask for authors/affiliations and confirmation they meet ICMJE authorship criteria, CRediT roles, ethics/consent statements, funding, conflicts of interest, acknowledgements, data/code availability, registration when applicable, and the venue's AI-use disclosure policy. Never invent these.
-7. **Prepare submission artifacts.** Write a cover letter and, when revising, point-by-point responses that describe only actual changes.
-8. **Run whole-manuscript cohesion and flow review.** Complete the review described below before presenting any complete manuscript or revised manuscript; propose fixes rather than editing without approval.
-9. **Self-check before delivering.** Run the checklist at the end.
+3. **Plan figures before prose when figures are in scope.** Load `manuscript-figures`, list whole figures first (each mapped to one primary claim), then define panels, panel roles, data sources, and the production route (code-generated versus draw.io assembly). Do not start with one plot per analysis.
+4. **Map claims to evidence by section.** For each section, list the claims and the verified source or project artifact supporting each; keep interpretations and hypotheses separate.
+5. **Route evidence needs while drafting.** Load `literature-review`, `research-synthesis`, `systematic-review`, or `research-methodology` via the routing rules in `academic-writing`. Load `academic-writing` for prose and `tex-project` when editing `.tex` files, bibliography keys, labels, or cross-references.
+6. **Check reporting guideline fit.** Identify the study type and relevant guideline; verify items against the manuscript rather than merely claiming compliance, and cite the guideline where the venue expects it.
+7. **Assemble ethics and back matter with the EAU.** Ask for authors/affiliations and confirmation they meet ICMJE authorship criteria, CRediT roles, ethics/consent statements, funding, conflicts of interest, acknowledgements, data/code availability, registration when applicable, and the venue's AI-use disclosure policy. Never invent these.
+8. **Prepare submission artifacts.** Write a cover letter and, when revising, point-by-point responses that describe only actual changes.
+9. **Run whole-manuscript cohesion and flow review.** Complete the review described below before presenting any complete manuscript or revised manuscript; propose fixes rather than editing without approval.
+10. **Self-check before delivering.** Run the checklist at the end.
 
 ## Default section map (neuro/BCI example)
 
@@ -33,7 +34,7 @@ Adapt to the venue's template and study type; never force IMRaD onto a format th
 - **Abstract**: context/gap → approach/question → key findings → conclusion/implication, within the venue word limit; no citations unless the venue allows them; numbers must match the main text.
 - **Abstract skeleton example (neuro/BCI; placeholders)**: gap `<problem in <population>>` → aim `<question>` → method `<approach/cohort>` → result `<estimate with interval, n>` → implication `<bounded conclusion>`.
 - **Results**: order declarative claims that support the central contribution; use subsection headings or topic sentences that state each finding; point to figures/tables; keep interpretation out.
-- **Figures and tables**: title/caption should communicate the takeaway; legend/method details explain how it was obtained; define abbreviations; check numbering and in-text callouts.
+- **Figures and tables**: title/caption should communicate the takeaway; legend/method details explain how it was obtained; define abbreviations; check numbering and in-text callouts. Follow `manuscript-figures` for figure-first panel architecture, panel content, and the code-generated versus draw.io production route.
 - **Discussion**: summarize findings → interpret against prior literature → limitations → contribution and implications; introduce no new results.
 
 ## Reporting guideline lookup
@@ -70,6 +71,7 @@ Find current guidelines via the EQUATOR Network (equator-network.org/reporting-g
 - [ ] Focus brief satisfied; title and abstract meet venue limits and abstract numbers match the main text.
 - [ ] Every factual claim sourced or traced; interpretations and hypotheses labeled.
 - [ ] Figures/tables have conclusion-oriented captions and correct in-text callouts.
+- [ ] Figure/panel plan exists: each figure carries a defined claim, each panel has a role and source, and code-generated versus draw.io assembly is explicit.
 - [ ] No invented authors, funding, COI, citations, or results; ethics/IRB, authorship/CRediT, funding/COI, and data availability entries supplied by the EAU and complete.
 - [ ] Reporting-guideline items verified against the text and the guideline cited where required.
 - [ ] In-text citations and bibliography entries match `tex-project`'s citation standard and venue style; every `\cite` key resolves; skipped or missing entries reported.

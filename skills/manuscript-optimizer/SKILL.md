@@ -19,6 +19,7 @@ Use this skill above the sentence level. Own the paper's scientific direction, c
 
 - Use `academic-writing` after the architecture is stable to draft or rewrite full prose.
 - Use `manuscript-writer` for whole-manuscript structure, submission materials, and cohesion/flow review.
+- Use `manuscript-figures` for figure-first architecture, panel roles and specifications, and the code-generated versus draw.io assembly route.
 - Use `clarity-and-grace` for sentence-level clarity, concision, and local prose repair.
 - Use `academic-writing` section conventions for section and tense rules once the claims are stable.
 - For a review, survey, or perspective article, use `literature-review` as appropriate; this optimizer targets research articles.
@@ -168,9 +169,12 @@ Do not default to preserving the original sentence or paragraph structure.
 
 Assign every figure, panel, and analysis one primary role: claim-supporting evidence, a control that rules out an alternative explanation, definition or methodological bridge, validation in a new setting, scope, practical consequence, or case illustration. An analysis with none of these roles moves to the Supporting Information or leaves the paper. A control, a robustness check the claim depends on, and a prespecified analysis have a role whatever their outcome. A panel that documents an interface, compatibility, or eligibility check belongs in a Supporting Information table or one Methods sentence.
 
+Use `manuscript-figures` to turn this architecture into a figure-first panel plan: define whole figures before panels, give each panel a role and data source, and state whether it will be generated in code or assembled in draw.io.
+
 Check that:
 
 - each main figure carries one primary claim unless the paper's logic requires a composite figure;
+- every panel has a necessary role and source; no panel is decorative or duplicative;
 - every major claim points to the correct figure, table, or supplementary item;
 - the Results states the question and main inference rather than merely saying a figure is similar;
 - the figure carries evidence density while the text carries the inference;
