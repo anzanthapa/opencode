@@ -48,13 +48,34 @@ Choose the least complicated reliable route and state it in the figure brief.
 - Record whether each figure/panel is draft, reviewed, or final; keep figure numbers, captions, and source data consistent with the manuscript.
 - Never fabricate results or present illustrative/schematic data as measured data; label illustrative elements explicitly where used.
 
+## Figure guide Markdown (approval and four-perspective review required)
+
+Figure-generation scripts produce the figure/panel assets only. They must **not automatically generate a figure guide document**.
+
+After the figures are generated and verified, stop and use the `question` tool (never plain chat text) to ask the EAU whether they want a manuscript figure guide Markdown file (`FIGURE_GUIDE.md`). The question must offer clear options such as:
+1. `Generate guide Markdown`
+2. `No guide Markdown`
+3. `Generate with changes` (with a free-text reason/request)
+
+Do not create any guide file until the EAU selects an affirmative option. If approved, the agent must:
+1. Visually inspect every generated figure/panel and read the corresponding verified source tables.
+2. Analyze the actual observations (with numerical values, ranges/counts, uncertainty or assessability notes where relevant).
+3. Write each figure’s intended manuscript meaning/claim, panel-by-panel interpretation, caveats, and explicit panel references and filenames.
+4. Include a verified references section: real literature citations with DOI/identifier where available (never invented) plus source-data/panel references when useful.
+5. Write the guide as Markdown (for example `FIGURE_GUIDE.md`) in the figure output directory, verify that it contains the promised sections, and report its exact path.
+6. Keep guide claims scoped to the actual data (for example single-subject draft data) and clearly separate observations from interpretation.
+7. Trigger a four-perspective review of the guide: load `four-perspective-review` and launch the four reviewer subagents (`review-neuroscientist`, `review-ml-scientist`, `review-neuroengineer`, `review-project-architect`) separately on `FIGURE_GUIDE.md`. Run one review round per assistant turn, report each verdict and blocking finding, and stop; do not revise and re-review in the same turn. Record the review outcome in the guide's `## Review record` when edits are authorized; unresolved disagreements stay visible.
+
 ## Workflow
 
 1. Read the nearest project instructions, verified analysis outputs, and (when available) the manuscript claim architecture/focus brief.
 2. Draft the figure/panel inventory: figure number/title, claim, panel list with roles, data sources, and candidate production route. Present priorities or alternatives to the EAU when figure choices are still open.
 3. For each figure being produced, finalize the figure brief and route; implement straightforward code-generated panels/composites or hand off panel specs for draw.io assembly.
 4. Verify rendered outputs and report exact paths, what was checked, and any panels still needing data, analysis, or manual assembly.
-5. Pass caption/legend needs and verified numerical summaries to `academic-writing`/`manuscript-writer`; keep all reported numbers traceable to source outputs.
+5. **Stop and ask via the `question` tool** whether the EAU wants a detailed Markdown figure guide (`FIGURE_GUIDE.md`); do not create it automatically.
+6. If approved, inspect/analyze the figures and verified results, write the observations, plot intentions, panel references, caveats, and verified references to `FIGURE_GUIDE.md`, and report its path.
+7. Trigger one round of four-perspective review of `FIGURE_GUIDE.md` using `four-perspective-review` and the four reviewer subagents; report verdicts/findings and stop for EAU decisions before revising or re-reviewing.
+8. Pass caption/legend needs and verified numerical summaries to `academic-writing`/`manuscript-writer`; keep all reported numbers traceable to source outputs.
 
 ## Boundaries
 

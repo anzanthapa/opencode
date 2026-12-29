@@ -7,7 +7,7 @@ description: Use when assembling, outlining, or revising a complete scientific m
 
 ## Scope
 
-Use for whole-manuscript construction and submission workflows. For sentence-level prose only, use `academic-writing`; for `.tex` project mechanics, use `tex-project`. For claim-architecture, scientific-narrative, overclaiming, or Results-restructuring audits, load `manuscript-optimizer` before coherence/flow review. For figure-first planning, panel structure, or code-versus-draw.io figure production routing, load `manuscript-figures`.
+Use for whole-manuscript construction and submission workflows. For sentence-level prose only, use `academic-writing`; for `.tex` project mechanics, use `tex-project`. For claim-architecture, scientific-narrative, overclaiming, or Results-restructuring audits, load `manuscript-optimizer` before coherence/flow review. For figure-first planning, panel structure, or code-versus-draw.io figure production routing, load `manuscript-figures`. For purely technical LaTeX compile-error, label/cross-reference, BibTeX formatting, template, or packaging fixes, use `tex-worker`; `tex-project` remains the shared technical standard.
 
 ## Workflow
 
